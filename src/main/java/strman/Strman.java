@@ -23,7 +23,6 @@
  *  * THE SOFTWARE.
  *
  */
-
 package strman;
 
 import java.nio.charset.StandardCharsets;
@@ -34,7 +33,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.*;
 
@@ -44,7 +42,9 @@ import static java.util.stream.Collectors.*;
 public abstract class Strman {
 
     private static final Predicate<String> NULL_STRING_PREDICATE = Objects::isNull;
+
     private static final Supplier<String> NULL_STRING_MSG_SUPPLIER = () -> "'value' should be not null.";
+
     private static final String[] EMPTY_ARRAY = new String[0];
 
     private Strman() {
@@ -58,7 +58,7 @@ public abstract class Strman {
      * @return full String
      */
     public static String append(final String value, final String... appends) {
-        return appendArray(value, appends);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,15 +69,7 @@ public abstract class Strman {
      * @return full String
      */
     public static String appendArray(final String value, final String[] appends) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (appends == null || appends.length == 0) {
-            return value;
-        }
-        StringJoiner joiner = new StringJoiner("");
-        for (String append : appends) {
-            joiner.add(append);
-        }
-        return value + joiner.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,14 +82,7 @@ public abstract class Strman {
      * @return an Optional String if found else empty
      */
     public static Optional<String> at(final String value, int index) {
-        if (isNullOrEmpty(value)) {
-            return Optional.empty();
-        }
-        int length = value.length();
-        if (index < 0) {
-            index = length + index;
-        }
-        return (index < length && index >= 0) ? Optional.of(String.valueOf(value.charAt(index))) : Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,17 +93,8 @@ public abstract class Strman {
      * @param end   end
      * @return Array containing different parts between start and end.
      */
-
     public static String[] between(final String value, final String start, final String end) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(start, NULL_STRING_PREDICATE, () -> "'start' should be not null.");
-        validate(end, NULL_STRING_PREDICATE, () -> "'end' should be not null.");
-
-        String[] parts = value.split(end);
-        return Arrays.stream(parts)
-                .filter(subPart -> subPart.contains(start))
-                .map(subPart -> subPart.substring(subPart.indexOf(start) + start.length()))
-                .toArray(String[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,8 +104,7 @@ public abstract class Strman {
      * @return character array
      */
     public static String[] chars(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.split("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,8 +114,7 @@ public abstract class Strman {
      * @return collapsed String
      */
     public static String collapseWhitespace(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.trim().replaceAll("\\s\\s+", " ");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +125,7 @@ public abstract class Strman {
      * @return true if found else false.
      */
     public static boolean contains(final String value, final String needle) {
-        return contains(value, needle, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,11 +137,7 @@ public abstract class Strman {
      * @return true if found else false.
      */
     public static boolean contains(final String value, final String needle, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.contains(needle);
-        }
-        return value.toLowerCase().contains(needle.toLowerCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,8 +148,7 @@ public abstract class Strman {
      * @return true if all needles are found else false.
      */
     public static boolean containsAll(final String value, final String[] needles) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Arrays.stream(needles).allMatch(needle -> contains(value, needle, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,8 +160,7 @@ public abstract class Strman {
      * @return true if all needles are found else false.
      */
     public static boolean containsAll(final String value, final String[] needles, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Arrays.stream(needles).allMatch(needle -> contains(value, needle, caseSensitive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +171,7 @@ public abstract class Strman {
      * @return boolean true if any needle is found else false
      */
     public static boolean containsAny(final String value, final String[] needles) {
-        return containsAny(value, needles, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,8 +183,7 @@ public abstract class Strman {
      * @return boolean true if any needle is found else false
      */
     public static boolean containsAny(final String value, final String[] needles, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Arrays.stream(needles).anyMatch(needle -> contains(value, needle, caseSensitive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +194,7 @@ public abstract class Strman {
      * @return count of times substring exists
      */
     public static long countSubstr(final String value, final String subStr) {
-        return countSubstr(value, subStr, true, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,11 +206,8 @@ public abstract class Strman {
      * @param allowOverlapping boolean to take into account overlapping
      * @return count of times substring exists
      */
-    public static long countSubstr(final String value, final String subStr, final boolean caseSensitive,
-                                   boolean allowOverlapping) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return countSubstr(caseSensitive ? value : value.toLowerCase(), caseSensitive ? subStr : subStr.toLowerCase(),
-                allowOverlapping, 0L);
+    public static long countSubstr(final String value, final String subStr, final boolean caseSensitive, boolean allowOverlapping) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,8 +218,7 @@ public abstract class Strman {
      * @return true or false
      */
     public static boolean endsWith(final String value, final String search) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return endsWith(value, search, value.length(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,8 +230,7 @@ public abstract class Strman {
      * @return true or false
      */
     public static boolean endsWith(final String value, final String search, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return endsWith(value, search, value.length(), caseSensitive);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,14 +242,8 @@ public abstract class Strman {
      * @param caseSensitive true or false
      * @return true or false
      */
-    public static boolean endsWith(final String value, final String search, final int position,
-                                   final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        int remainingLength = position - search.length();
-        if (caseSensitive) {
-            return value.indexOf(search, remainingLength) > -1;
-        }
-        return value.toLowerCase().indexOf(search.toLowerCase(), remainingLength) > -1;
+    public static boolean endsWith(final String value, final String search, final int position, final boolean caseSensitive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -298,7 +254,7 @@ public abstract class Strman {
      * @return string with prefix if it was not present.
      */
     public static String ensureLeft(final String value, final String prefix) {
-        return ensureLeft(value, prefix, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,13 +266,7 @@ public abstract class Strman {
      * @return string with prefix if it was not present.
      */
     public static String ensureLeft(final String value, final String prefix, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.startsWith(prefix) ? value : prefix + value;
-        }
-        String _value = value.toLowerCase();
-        String _prefix = prefix.toLowerCase();
-        return _value.startsWith(_prefix) ? value : prefix + value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,8 +276,7 @@ public abstract class Strman {
      * @return decoded data
      */
     public static String base64Decode(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,8 +286,7 @@ public abstract class Strman {
      * @return The encoded String
      */
     public static String base64Encode(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Base64.getEncoder().encodeToString(value.getBytes(StandardCharsets.UTF_8));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +296,7 @@ public abstract class Strman {
      * @return The decoded String
      */
     public static String binDecode(final String value) {
-        return decode(value, 16, 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,7 +306,7 @@ public abstract class Strman {
      * @return String in binary format
      */
     public static String binEncode(final String value) {
-        return encode(value, 16, 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,7 +316,7 @@ public abstract class Strman {
      * @return decoded String
      */
     public static String decDecode(final String value) {
-        return decode(value, 5, 10);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,7 +326,7 @@ public abstract class Strman {
      * @return Encoded value
      */
     public static String decEncode(final String value) {
-        return encode(value, 5, 10);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,7 +337,7 @@ public abstract class Strman {
      * @return The string which is guarenteed to start with substr
      */
     public static String ensureRight(final String value, final String suffix) {
-        return ensureRight(value, suffix, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,8 +349,7 @@ public abstract class Strman {
      * @return The string which is guarenteed to start with substr
      */
     public static String ensureRight(final String value, final String suffix, boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return endsWith(value, suffix, caseSensitive) ? value : append(value, suffix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,7 +360,7 @@ public abstract class Strman {
      * @return The first n chars
      */
     public static Optional<String> first(final String value, final int n) {
-        return Optional.ofNullable(value).filter(v -> !v.isEmpty()).map(v -> v.substring(0, n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +370,7 @@ public abstract class Strman {
      * @return The first char
      */
     public static Optional<String> head(final String value) {
-        return first(value, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,18 +381,7 @@ public abstract class Strman {
      * @return The formatted string
      */
     public static String format(final String value, String... params) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        Pattern p = Pattern.compile("\\{(\\w+)}");
-        Matcher m = p.matcher(value);
-        String result = value;
-        while (m.find()) {
-            int paramNumber = Integer.parseInt(m.group(1));
-            if (params == null || paramNumber >= params.length) {
-                throw new IllegalArgumentException("params does not have value for " + m.group());
-            }
-            result = result.replace(m.group(), params[paramNumber]);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -455,7 +391,7 @@ public abstract class Strman {
      * @return The decoded String
      */
     public static String hexDecode(final String value) {
-        return decode(value, 4, 16);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -465,7 +401,7 @@ public abstract class Strman {
      * @return String in hexadecimal format.
      */
     public static String hexEncode(final String value) {
-        return encode(value, 4, 16);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,11 +415,7 @@ public abstract class Strman {
      * @return Returns position of first occurrence of needle.
      */
     public static int indexOf(final String value, final String needle, int offset, boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.indexOf(needle, offset);
-        }
-        return value.toLowerCase().indexOf(needle.toLowerCase(), offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,7 +426,7 @@ public abstract class Strman {
      * @return true if first and second are not equal false otherwise
      */
     public static boolean unequal(final String first, final String second) {
-        return !Objects.equals(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -506,7 +438,7 @@ public abstract class Strman {
      * @deprecated use unequal instead
      */
     public static boolean inequal(final String first, final String second) {
-        return !Objects.equals(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -518,12 +450,7 @@ public abstract class Strman {
      * @return String with substr added
      */
     public static String insert(final String value, final String substr, final int index) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(substr, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (index > value.length()) {
-            return value;
-        }
-        return append(value.substring(0, index), substr, value.substring(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,13 +460,7 @@ public abstract class Strman {
      * @return true if String is uppercase false otherwise
      */
     public static boolean isUpperCase(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        for (int i = 0; i < value.length(); i++) {
-            if (Character.isLowerCase(value.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -549,13 +470,7 @@ public abstract class Strman {
      * @return true if String is lowercase false otherwise
      */
     public static boolean isLowerCase(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        for (int i = 0; i < value.length(); i++) {
-            if (Character.isUpperCase(value.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,11 +481,7 @@ public abstract class Strman {
      * @return n Last characters
      */
     public static String last(final String value, int n) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (n > value.length()) {
-            return value;
-        }
-        return value.substring(value.length() - n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,12 +493,7 @@ public abstract class Strman {
      * @return Padded String
      */
     public static String leftPad(final String value, final String pad, final int length) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(pad, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (value.length() > length) {
-            return value;
-        }
-        return append(repeat(pad, length - value.length()), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,10 +503,7 @@ public abstract class Strman {
      * @return true if Object is a String false otherwise
      */
     public static boolean isString(final Object value) {
-        if (Objects.isNull(value)) {
-            throw new IllegalArgumentException("value can't be null");
-        }
-        return value instanceof String;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,8 +515,7 @@ public abstract class Strman {
      * @return Return position of the last occurrence of 'needle'.
      */
     public static int lastIndexOf(final String value, final String needle) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return lastIndexOf(value, needle, value.length(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -626,8 +528,7 @@ public abstract class Strman {
      * @return Return position of the last occurrence of 'needle'.
      */
     public static int lastIndexOf(final String value, final String needle, boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return lastIndexOf(value, needle, value.length(), caseSensitive);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,14 +541,8 @@ public abstract class Strman {
      * @param caseSensitive whether search should be case sensitive
      * @return Return position of the last occurrence of 'needle'.
      */
-    public static int lastIndexOf(final String value, final String needle, final int offset,
-                                  final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(needle, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.lastIndexOf(needle, offset);
-        }
-        return value.toLowerCase().lastIndexOf(needle.toLowerCase(), offset);
+    public static int lastIndexOf(final String value, final String needle, final int offset, final boolean caseSensitive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -657,8 +552,7 @@ public abstract class Strman {
      * @return String without left border spaces
      */
     public static String leftTrim(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.replaceAll("^\\s+", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,8 +562,7 @@ public abstract class Strman {
      * @return Length of the String
      */
     public static int length(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -680,7 +573,7 @@ public abstract class Strman {
      * @return The prepended String
      */
     public static String prepend(final String value, final String... prepends) {
-        return prependArray(value, prepends);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -691,15 +584,7 @@ public abstract class Strman {
      * @return The prepended String
      */
     public static String prependArray(final String value, final String[] prepends) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (prepends == null || prepends.length == 0) {
-            return value;
-        }
-        StringJoiner joiner = new StringJoiner("");
-        for (String prepend : prepends) {
-            joiner.add(prepend);
-        }
-        return joiner.toString() + value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -709,10 +594,7 @@ public abstract class Strman {
      * @return Array of String without empty Strings
      */
     public static String[] removeEmptyStrings(String[] strings) {
-        if (Objects.isNull(strings)) {
-            throw new IllegalArgumentException("Input array should not be null");
-        }
-        return Arrays.stream(strings).filter(str -> str != null && !str.trim().isEmpty()).toArray(String[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,7 +605,7 @@ public abstract class Strman {
      * @return The String without prefix
      */
     public static String removeLeft(final String value, final String prefix) {
-        return removeLeft(value, prefix, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -735,12 +617,7 @@ public abstract class Strman {
      * @return The String without prefix
      */
     public static String removeLeft(final String value, final String prefix, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(prefix, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.startsWith(prefix) ? value.substring(prefix.length()) : value;
-        }
-        return value.toLowerCase().startsWith(prefix.toLowerCase()) ? value.substring(prefix.length()) : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -750,8 +627,7 @@ public abstract class Strman {
      * @return String without non-word characters
      */
     public static String removeNonWords(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.replaceAll("[^\\w]+", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -762,7 +638,7 @@ public abstract class Strman {
      * @return The String without suffix!
      */
     public static String removeRight(final String value, final String suffix) {
-        return removeRight(value, suffix, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -774,10 +650,7 @@ public abstract class Strman {
      * @return The String without suffix!
      */
     public static String removeRight(final String value, final String suffix, final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(suffix, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return endsWith(value, suffix, caseSensitive) ? value
-                .substring(0, value.toLowerCase().lastIndexOf(suffix.toLowerCase())) : value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -787,8 +660,7 @@ public abstract class Strman {
      * @return String without spaces
      */
     public static String removeSpaces(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.replaceAll("\\s", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -799,8 +671,7 @@ public abstract class Strman {
      * @return The String repeated
      */
     public static String repeat(final String value, final int multiplier) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Stream.generate(() -> value).limit(multiplier).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -812,15 +683,8 @@ public abstract class Strman {
      * @param caseSensitive whether search should be case sensitive or not
      * @return String replaced with 'newvalue'.
      */
-    public static String replace(final String value, final String search, final String newValue,
-                                 final boolean caseSensitive) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        validate(search, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (caseSensitive) {
-            return value.replace(search, newValue);
-        }
-        return Pattern.compile(search, Pattern.CASE_INSENSITIVE).matcher(value)
-                .replaceAll(Matcher.quoteReplacement(newValue));
+    public static String replace(final String value, final String search, final String newValue, final boolean caseSensitive) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -830,8 +694,7 @@ public abstract class Strman {
      * @return Reversed String
      */
     public static String reverse(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return new StringBuilder(value).reverse().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -843,11 +706,7 @@ public abstract class Strman {
      * @return Right padded String
      */
     public static String rightPad(final String value, String pad, final int length) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (value.length() > length) {
-            return value;
-        }
-        return append(value, repeat(pad, length - value.length()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,8 +716,7 @@ public abstract class Strman {
      * @return String without right boarders spaces.
      */
     public static String rightTrim(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.replaceAll("\\s+$", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -870,26 +728,7 @@ public abstract class Strman {
      * @return The truncated String
      */
     public static String safeTruncate(final String value, final int length, final String filler) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (length == 0) {
-            return "";
-        }
-        if (length >= value.length()) {
-            return value;
-        }
-
-        String[] words = words(value);
-        StringJoiner result = new StringJoiner(" ");
-        int spaceCount = 0;
-        for (String word : words) {
-            if (result.length() + word.length() + filler.length() + spaceCount > length) {
-                break;
-            } else {
-                result.add(word);
-                spaceCount++;
-            }
-        }
-        return append(result.toString(), filler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -900,8 +739,7 @@ public abstract class Strman {
      * @return String Array
      */
     public static String[] split(final String value, final String regex) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.split(regex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,7 +749,7 @@ public abstract class Strman {
      * @return Words Array
      */
     public static String[] words(final String value) {
-        return words(value, "\\s+");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -922,10 +760,8 @@ public abstract class Strman {
      * @return words array
      */
     public static String[] words(final String value, final String delimiter) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.split(delimiter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Truncate the unsecured form string, cutting the independent string of required position.
@@ -936,14 +772,7 @@ public abstract class Strman {
      * @return String truncated unsafely.
      */
     public static String truncate(final String value, final int length, final String filler) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        if (length == 0) {
-            return "";
-        }
-        if (length >= value.length()) {
-            return value;
-        }
-        return append(value.substring(0, length - filler.length()), filler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -953,9 +782,7 @@ public abstract class Strman {
      * @return The decoded HTML
      */
     public static String htmlDecode(final String encodedHtml) {
-        validate(encodedHtml, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String[] entities = encodedHtml.split("&\\W+;");
-        return Arrays.stream(entities).map(e -> HtmlEntities.decodedEntities.get(e)).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -965,9 +792,7 @@ public abstract class Strman {
      * @return The encoded data
      */
     public static String htmlEncode(final String html) {
-        validate(html, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return html.chars().mapToObj(c -> "\\u" + String.format("%04x", c).toUpperCase())
-                .map(HtmlEntities.encodedEntities::get).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -977,16 +802,7 @@ public abstract class Strman {
      * @return The shuffled String
      */
     public static String shuffle(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String[] chars = chars(value);
-        Random random = new Random();
-        for (int i = 0; i < chars.length; i++) {
-            int r = random.nextInt(chars.length);
-            String tmp = chars[i];
-            chars[i] = chars[r];
-            chars[r] = tmp;
-        }
-        return Arrays.stream(chars).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -998,8 +814,7 @@ public abstract class Strman {
      * @return The String sliced!
      */
     public static String slice(final String value, int begin, int end) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.substring(begin, end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1009,9 +824,7 @@ public abstract class Strman {
      * @return The slugified value
      */
     public static String slugify(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String transliterated = transliterate(collapseWhitespace(value.trim().toLowerCase()));
-        return Arrays.stream(words(transliterated.replace("&", "-and-"), "\\W+")).collect(joining("-"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1021,15 +834,7 @@ public abstract class Strman {
      * @return String without non valid characters.
      */
     public static String transliterate(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String result = value;
-        Set<Map.Entry<String, List<String>>> entries = Ascii.ascii.entrySet();
-        for (Map.Entry<String, List<String>> entry : entries) {
-            for (String ch : entry.getValue()) {
-                result = result.replace(ch, entry.getKey());
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1041,9 +846,7 @@ public abstract class Strman {
      * @return The String with surround substrs!
      */
     public static String surround(final String value, final String prefix, final String suffix) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String _prefix = Optional.ofNullable(prefix).orElse("");
-        return append(_prefix, value, Optional.ofNullable(suffix).orElse(_prefix));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1053,11 +856,7 @@ public abstract class Strman {
      * @return String in camelCase.
      */
     public static String toCamelCase(final String value) {
-        if (value == null || value.length() == 0) {
-            return "";
-        }
-        String str = toStudlyCase(value);
-        return str.substring(0, 1).toLowerCase() + str.substring(1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1067,9 +866,7 @@ public abstract class Strman {
      * @return String in StudlyCaps.
      */
     public static String toStudlyCase(final String value) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        String[] words = collapseWhitespace(value.trim()).split("\\s*(_|-|\\s)\\s*");
-        return Arrays.stream(words).filter(w -> !w.trim().isEmpty()).map(Strman::upperFirst).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1079,7 +876,7 @@ public abstract class Strman {
      * @return String tail
      */
     public static Optional<String> tail(final String value) {
-        return Optional.ofNullable(value).filter(v -> !v.isEmpty()).map(v -> last(v, v.length() - 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1090,9 +887,7 @@ public abstract class Strman {
      * @return String decamelized.
      */
     public static String toDecamelize(final String value, final String chr) {
-        String camelCasedString = toCamelCase(value);
-        String[] words = camelCasedString.split("(?=\\p{Upper})");
-        return Arrays.stream(words).map(String::toLowerCase).collect(joining(Optional.ofNullable(chr).orElse(" ")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1102,7 +897,7 @@ public abstract class Strman {
      * @return String in kebab-case.
      */
     public static String toKebabCase(final String value) {
-        return toDecamelize(value, "-");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1112,19 +907,15 @@ public abstract class Strman {
      * @return String in snake_case.
      */
     public static String toSnakeCase(final String value) {
-        return toDecamelize(value, "_");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String decode(final String value, final int digits, final int radix) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return Arrays.stream(value.split("(?<=\\G.{" + digits + "})"))
-                .map(data -> String.valueOf(Character.toChars(Integer.parseInt(data, radix))))
-                .collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String encode(final String value, final int digits, final int radix) {
-        validate(value, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return value.chars().mapToObj(ch -> leftPad(Integer.toString(ch, radix), "0", digits)).collect(joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1135,17 +926,7 @@ public abstract class Strman {
      * @return Concatenated String
      */
     public static String join(final String[] strings, final String separator) throws IllegalArgumentException {
-        if (strings == null) {
-            throw new IllegalArgumentException("Input array 'strings' can't be null");
-        }
-        if (separator == null) {
-            throw new IllegalArgumentException("separator can't be null");
-        }
-        StringJoiner joiner = new StringJoiner(separator);
-        for (String el : strings) {
-            joiner.add(el);
-        }
-        return joiner.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1155,13 +936,7 @@ public abstract class Strman {
      * @return The capitalized string
      */
     public static String capitalize(final String input) throws IllegalArgumentException {
-        if (input == null) {
-            throw new IllegalArgumentException("input can't be null");
-        }
-        if (input.length() == 0) {
-            return "";
-        }
-        return head(input).map(String::toUpperCase).map(h -> tail(input).map(t -> h + t.toLowerCase()).orElse(h)).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1171,14 +946,7 @@ public abstract class Strman {
      * @return The converted string
      */
     public static String lowerFirst(final String input) throws IllegalArgumentException {
-        if (input == null) {
-            throw new IllegalArgumentException("input can't be null");
-        }
-        if (input.length() == 0) {
-            return "";
-        }
-
-        return head(input).map(String::toLowerCase).map(h -> tail(input).map(t -> h + t).orElse(h)).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1189,7 +957,7 @@ public abstract class Strman {
      * @return true if enclosed false otherwise
      */
     public static boolean isEnclosedBetween(final String input, final String encloser) {
-        return isEnclosedBetween(input, encloser, encloser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1201,16 +969,7 @@ public abstract class Strman {
      * @return true if enclosed false otherwise
      */
     public static boolean isEnclosedBetween(final String input, final String leftEncloser, String rightEncloser) {
-        if (input == null) {
-            throw new IllegalArgumentException("input can't be null");
-        }
-        if (leftEncloser == null) {
-            throw new IllegalArgumentException("leftEncloser can't be null");
-        }
-        if (rightEncloser == null) {
-            throw new IllegalArgumentException("rightEncloser can't be null");
-        }
-        return input.startsWith(leftEncloser) && input.endsWith(rightEncloser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1220,10 +979,7 @@ public abstract class Strman {
      * @return Returns the converted string.
      */
     public static String upperFirst(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException("input can't be null");
-        }
-        return head(input).map(String::toUpperCase).map(h -> tail(input).map(t -> h + t).orElse(h)).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1233,7 +989,7 @@ public abstract class Strman {
      * @return Returns the trimmed string.
      */
     public static Optional<String> trimStart(final String input) {
-        return Optional.ofNullable(input).filter(v -> !v.isEmpty()).map(Strman::leftTrim);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1244,10 +1000,7 @@ public abstract class Strman {
      * @return Returns the trimmed string.
      */
     public static Optional<String> trimStart(final String input, String... chars) {
-        return Optional.ofNullable(input).filter(v -> !v.isEmpty()).map(v -> {
-            String pattern = String.format("^[%s]+", join(chars, "\\"));
-            return v.replaceAll(pattern, "");
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1257,7 +1010,7 @@ public abstract class Strman {
      * @return Returns the trimmed string.
      */
     public static Optional<String> trimEnd(final String input) {
-        return Optional.ofNullable(input).filter(v -> !v.isEmpty()).map(Strman::rightTrim);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1268,10 +1021,7 @@ public abstract class Strman {
      * @return Returns the trimmed string.
      */
     public static Optional<String> trimEnd(final String input, String... chars) {
-        return Optional.ofNullable(input).filter(v -> !v.isEmpty()).map(v -> {
-            String pattern = String.format("[%s]+$", join(chars, "\\"));
-            return v.replaceAll(pattern, "");
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1281,11 +1031,7 @@ public abstract class Strman {
      * @return A map containing the number of occurrences of each character in the string
      */
     public static Map<Character, Long> charsCount(String input) {
-        if (isNullOrEmpty(input)) {
-            return Collections.emptyMap();
-        }
-
-        return input.chars().mapToObj(c -> (char) c).collect(groupingBy(identity(), counting()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1295,7 +1041,7 @@ public abstract class Strman {
      * @return true if input string is null or empty
      */
     public static boolean isBlank(String input) {
-        return input == null || input.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1305,11 +1051,7 @@ public abstract class Strman {
      * @return the input string in all lower case with underscores between words
      */
     public static String underscored(final String input) {
-        if (input == null || input.length() == 0) {
-            return "";
-        }
-
-        return input.trim().replaceAll("([a-z\\d])([A-Z]+)", "$1_$2").replaceAll("[-\\s]+", "_").toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1320,18 +1062,7 @@ public abstract class Strman {
      * An empty list otherwise.
      */
     public static List<String> zip(String... inputs) {
-        if (inputs.length == 0) {
-            return Collections.emptyList();
-        }
-        OptionalInt min = Arrays.stream(inputs).mapToInt(str -> str == null ? 0 : str.length()).min();
-        if (!min.isPresent()) {
-            return Collections.emptyList();
-        }
-        return IntStream.range(0, min.getAsInt())
-                .mapToObj(elementIndex -> Arrays.stream(inputs)
-                        .map(input -> String.valueOf(input.charAt(elementIndex)))
-                        .collect(joining()))
-                .collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1341,10 +1072,7 @@ public abstract class Strman {
      * @return lines in an array
      */
     public static String[] lines(String input) {
-        if (input == null) {
-            return EMPTY_ARRAY;
-        }
-        return input.split("\r\n?|\n");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1354,7 +1082,7 @@ public abstract class Strman {
      * @return dasherized String.
      */
     public static String dasherize(String input) {
-        return toKebabCase(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1364,10 +1092,7 @@ public abstract class Strman {
      * @return humanized version of String
      */
     public static String humanize(final String input) {
-        if (input == null || input.length() == 0) {
-            return "";
-        }
-        return upperFirst(underscored(input).replaceAll("_", " "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1377,18 +1102,7 @@ public abstract class Strman {
      * @return String with all the case swapped
      */
     public static String swapCase(String input) {
-        if (input == null || input.length() == 0) {
-            return "";
-        }
-        StringBuilder resultBuilder = new StringBuilder();
-        for (char ch : input.toCharArray()) {
-            if (Character.isUpperCase(ch)) {
-                resultBuilder.append(Character.toLowerCase(ch));
-            } else {
-                resultBuilder.append(Character.toUpperCase(ch));
-            }
-        }
-        return resultBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1398,35 +1112,11 @@ public abstract class Strman {
      * @return formatted String
      */
     public static String formatNumber(long number) {
-        String stringRepresentation = Long.toString(number);
-        StringBuilder sb = new StringBuilder();
-        int bound = stringRepresentation.length() - 1;
-        String delimiter = ",";
-        int counter = 0;
-        for (int i = bound; i >= 0; i--) {
-            char c = stringRepresentation.charAt(i);
-            if (i != bound && counter % 3 == 0) {
-                sb.append(delimiter);
-            }
-            sb.append(c);
-            counter++;
-        }
-        return sb.reverse().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String[] chop(String input, int step) {
-        if (input == null || input.length() == 0) {
-            return EMPTY_ARRAY;
-        }
-        if (step == 0) {
-            return new String[]{input};
-        }
-        int strLength = input.length();
-        int iterations = strLength % step == 0 ? strLength / step : strLength / step + 1;
-        return IntStream.iterate(0, i -> i + step)
-                .limit(iterations)
-                .mapToObj(i -> input.substring(i, (i + step) < strLength ? i + step : strLength))
-                .toArray(String[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1437,16 +1127,11 @@ public abstract class Strman {
      * @return Start Case String
      */
     public static String startCase(final String input) {
-        validate(input, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        // split into a word when we encounter a space, or an underscore, or a dash, or a switch from lower to upper case
-        String[] words = words(input, "\\s|_|-|(?<=[a-z])(?=[A-Z])");
-        return Arrays.stream(words).filter(w -> !w.trim().isEmpty())
-            .map(w -> upperFirst(w.toLowerCase())).collect(joining(" "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String escapeRegExp(final String input) {
-        validate(input, NULL_STRING_PREDICATE, NULL_STRING_MSG_SUPPLIER);
-        return input.replaceAll("[\\\\\\^\\$\\*\\+\\-\\?\\.\\|\\(\\)\\{\\}\\[\\]]", "\\\\$0");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void validate(String value, Predicate<String> predicate, final Supplier<String> supplier) {
@@ -1472,6 +1157,4 @@ public abstract class Strman {
     private static boolean isNullOrEmpty(String input) {
         return input == null || input.isEmpty();
     }
-
 }
-
